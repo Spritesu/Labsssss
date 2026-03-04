@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SiribhumiTeq — Ignite Your Workflow</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{display:['Bebas Neue','sans-serif'],body:['Outfit','sans-serif'],mono:['JetBrains Mono','monospace']}}}}</script>
+<style>
+:root{
+  --red:#e8192c; --red-b:#ff2d42; --red-d:#b50e1e;
+  --red-glow:rgba(232,25,44,.35);
+  --void:#050508; --dark:#080810; --card:#0d0d18;
+  --border:rgba(232,25,44,.18); --bdim:rgba(255,255,255,.06);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--void);color:#a0a0b8;overflow-x:hidden;cursor:none}
+
+/* ── Cursor ── */
+#cur{position:fixed;width:10px;height:10px;background:var(--red-b);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s,opacity .2s;mix-blend-mode:screen}
+#cur-r{position:fixed;width:34px;height:34px;border:1px solid rgba(232,25,44,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--void)}::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* ── Canvas layers ── */
+.canvas-bg{position:absolute;inset:0;width:100%;height:100%}
+
+/* ── Typography ── */
+.D{font-family:'Bebas Neue',sans-serif;line-height:.92;letter-spacing:.01em}
+.M{font-family:'JetBrains Mono',monospace}
+.SL{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--red);letter-spacing:.2em;text-transform:uppercase}
+.GT{background:linear-gradient(90deg,#ff2d42,#ff7070,#ffaaaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.GX{text-shadow:0 0 40px rgba(232,25,44,.6),0 0 80px rgba(232,25,44,.2)}
+
+/* ── Glass ── */
+.gl{background:rgba(255,255,255,.025);backdrop-filter:blur(20px);border:1px solid var(--bdim)}
+.glr{background:rgba(232,25,44,.05);backdrop-filter:blur(20px);border:1px solid var(--border)}
+
+/* ── Navbar ── */
+#nav{transition:all .4s}
+#nav.on{background:rgba(5,5,8,.93)!important;backdrop-filter:blur(24px);border-bottom:1px solid var(--border);box-shadow:0 4px 60px rgba(232,25,44,.08)}
+.nl{position:relative;color:#a0a0b8;transition:color .2s;font-weight:500;font-size:.875rem;letter-spacing:.02em}
+.nl::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--red-b);transition:width .3s;box-shadow:0 0 8px var(--red-b)}
+.nl:hover{color:#fff}.nl:hover::after{width:100%}
+
+/* ── Buttons ── */
+.BP{position:relative;background:linear-gradient(135deg,var(--red-d),var(--red-b));color:#fff;font-weight:600;letter-spacing:.04em;overflow:hidden;transition:all .3s}
+.BP::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--red-b),#ff6040);opacity:0;transition:opacity .3s}
+.BP:hover::before{opacity:1}.BP:hover{transform:translateY(-2px);box-shadow:0 8px 40px var(--red-glow)}
+.BP span,.BP i{position:relative;z-index:1}
+.BO{border:1px solid rgba(232,25,44,.35);color:#a0a0b8;font-weight:500;transition:all .3s;position:relative;overflow:hidden}
+.BO::before{content:'';position:absolute;inset:0;background:rgba(232,25,44,.08);opacity:0;transition:opacity .3s}
+.BO:hover{border-color:var(--red-b);color:#fff}.BO:hover::before{opacity:1}
+
+/* ── Hero animations ── */
+@keyframes float-y {0%,100%{transform:translateY(0)}    50%{transform:translateY(-14px)}}
+@keyframes float-y2{0%,100%{transform:translateY(-8px)} 50%{transform:translateY(8px)}}
+.fa1{animation:float-y  6s ease-in-out infinite}
+.fa2{animation:float-y2 8s ease-in-out infinite}
+.fa3{animation:float-y  5s ease-in-out infinite 1.5s}
+
+/* Glitch */
+.glitch{position:relative}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;font-family:'Bebas Neue',sans-serif;line-height:.92}
+.glitch::before{color:#ff2d42;clip-path:polygon(0 0,100% 0,100% 35%,0 35%);animation:gt 5s infinite;opacity:0}
+.glitch::after {color:#3030ff;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%);animation:gb 5s infinite;opacity:0}
+@keyframes gt{0%,88%,100%{opacity:0;transform:translate(0)}90%{opacity:.8;transform:translate(-3px,-2px)}92%{opacity:.8;transform:translate(3px,1px)}94%{opacity:0}}
+@keyframes gb{0%,88%,100%{opacity:0;transform:translate(0)}91%{opacity:.6;transform:translate(3px,2px)}93%{opacity:.6;transform:translate(-2px,-1px)}95%{opacity:0}}
+
+/* Ping */
+@keyframes ping-r{0%{transform:scale(1);opacity:.8}70%{transform:scale(2.2);opacity:0}100%{transform:scale(2.2);opacity:0}}
+.PR{animation:ping-r 1.5s cubic-bezier(0,0,.2,1) infinite}
+
+/* Chart bars */
+@keyframes bar-rise{from{height:0}}
+.CB{animation:bar-rise 1.2s cubic-bezier(.22,1,.36,1) both}
+
+/* Mockup */
+.MK{background:linear-gradient(160deg,#120508 0%,#0a0305 100%);border:1px solid rgba(232,25,44,.22);box-shadow:0 0 0 1px rgba(232,25,44,.06),0 40px 100px rgba(0,0,0,.7),0 0 80px rgba(232,25,44,.08)}
+
+/* Feature cards */
+.FC{background:var(--card);border:1px solid var(--bdim);transition:all .4s cubic-bezier(.4,0,.2,1);position:relative;overflow:hidden}
+.FC::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);transform:scaleX(0);transition:transform .4s}
+.FC::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(232,25,44,.09) 0%,transparent 60%);opacity:0;transition:opacity .3s}
+.FC:hover{border-color:var(--border);transform:translateY(-6px)}.FC:hover::before{transform:scaleX(1)}.FC:hover::after{opacity:1}
+.FN{font-family:'Bebas Neue',sans-serif;font-size:5rem;color:rgba(232,25,44,.06);line-height:1;position:absolute;top:-8px;right:12px;pointer-events:none}
+
+/* Stat boxes */
+.SB{border:1px solid var(--bdim);background:var(--card);position:relative;overflow:hidden;transition:border-color .3s}
+.SB::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+
+/* Pricing */
+.PC{background:var(--card);border:1px solid var(--bdim);transition:all .4s ease}
+.PC:hover{transform:translateY(-4px);border-color:var(--border)}
+.PP{background:linear-gradient(160deg,#1a0509 0%,#0d0508 100%);border:1px solid var(--red);box-shadow:0 0 60px rgba(232,25,44,.14),inset 0 0 40px rgba(232,25,44,.03)}
+.PP:hover{transform:translateY(-4px);box-shadow:0 12px 80px rgba(232,25,44,.24),inset 0 0 40px rgba(232,25,44,.05)}
+
+/* Testimonials */
+.TC{background:var(--card);border:1px solid var(--bdim);transition:all .3s ease}
+.TC:hover{border-color:var(--border);transform:translateY(-4px)}
+.BQ{font-family:'Bebas Neue',sans-serif;font-size:8rem;color:rgba(232,25,44,.07);line-height:.6;position:absolute;top:12px;left:16px;pointer-events:none}
+
+/* About avatar grid */
+.AV{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.AV-cell{border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;transition:transform .3s,box-shadow .3s}
+.AV-cell:hover{transform:scale(1.05)}
+
+/* Progress bars */
+.PF{height:100%;background:linear-gradient(90deg,var(--red-d),var(--red-b));border-radius:inherit;width:0;transition:width 1.6s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px var(--red-glow)}
+.PF.go{width:var(--w)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rvL{opacity:0;transform:translateX(-30px);transition:opacity .7s ease,transform .7s ease}
+.rvR{opacity:0;transform:translateX(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.in,.rvL.in,.rvR.in{opacity:1;transform:none}
+
+/* Mobile menu */
+#mob{max-height:0;overflow:hidden;transition:max-height .4s ease,opacity .3s ease;opacity:0}
+#mob.open{max-height:500px;opacity:1}
+
+/* Marquee */
+.MQ{overflow:hidden}
+.MQT{display:flex;animation:mq 30s linear infinite;width:max-content}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Input */
+.RI:focus{outline:none;border-color:rgba(232,25,44,.5)!important;box-shadow:0 0 0 3px rgba(232,25,44,.08)}
+
+/* Section dividers */
+.DIV{height:1px;background:linear-gradient(90deg,transparent,rgba(232,25,44,.3),transparent)}
+
+.tag{background:rgba(232,25,44,.1);border:1px solid rgba(232,25,44,.2);color:#ff6070;font-size:.7rem;font-family:'JetBrains Mono',monospace;letter-spacing:.1em}
+</style>
+</head>
+<body>
+
+<!-- Cursor -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- ══════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════ -->
+<nav id="nav" class="fixed top-0 inset-x-0 z-50 py-5 px-6 lg:px-16">
+  <div class="max-w-7xl mx-auto flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3 group">
+      <div class="relative w-9 h-9">
+        <div class="absolute inset-0 rounded-lg bg-red-600 opacity-20 group-hover:opacity-40 blur-md transition-opacity"></div>
+        <div class="relative w-9 h-9 rounded-lg flex items-center justify-center" style="border:1px solid rgba(232,25,44,.5)">
+          <i class="fa-solid fa-fire text-red-400 text-sm"></i>
+        </div>
+      </div>
+      <span class="D text-2xl text-white tracking-widest">SIRIBHUMI<span style="color:var(--red)">TEQ</span></span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-10">
+      <li><a href="#features"     class="nl">Features</a></li>
+      <li><a href="#about"        class="nl">About</a></li>
+      <li><a href="#pricing"      class="nl">Pricing</a></li>
+      <li><a href="#testimonials" class="nl">Reviews</a></li>
+      <li><a href="#contact"      class="nl">Contact</a></li>
+    </ul>
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#" class="BO text-sm px-5 py-2 rounded-full">Sign In</a>
+      <a href="#pricing" class="BP text-sm px-6 py-2 rounded-full inline-flex items-center gap-2">
+        <span>Get Started</span><i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+    <button id="menu-btn" class="lg:hidden text-white p-2">
+      <i class="fa-solid fa-bars text-xl" id="ham"></i>
+    </button>
+  </div>
+  <div id="mob">
+    <div class="mt-4 rounded-2xl glr p-6 space-y-1">
+      <a href="#features"     class="block py-3 text-sm font-medium text-gray-300 hover:text-white border-b border-white/5 transition-colors">Features</a>
+      <a href="#about"        class="block py-3 text-sm font-medium text-gray-300 hover:text-white border-b border-white/5 transition-colors">About</a>
+      <a href="#pricing"      class="block py-3 text-sm font-medium text-gray-300 hover:text-white border-b border-white/5 transition-colors">Pricing</a>
+      <a href="#testimonials" class="block py-3 text-sm font-medium text-gray-300 hover:text-white border-b border-white/5 transition-colors">Reviews</a>
+      <a href="#contact"      class="block py-3 text-sm font-medium text-gray-300 hover:text-white transition-colors">Contact</a>
+      <a href="#pricing" class="block mt-4 BP text-center text-sm font-semibold px-6 py-3 rounded-full"><span>Get Started Free</span></a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════
+     HERO — Particle Field + Flowing Grid
+══════════════════════════════════════════ -->
+<section id="top" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden" style="background:#050508">
+  <!-- Animated canvas: particles + grid -->
+  <canvas id="hero-canvas" class="canvas-bg" style="z-index:1"></canvas>
+  <!-- Radial vignette -->
+  <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 80% 70% at 65% 40%, rgba(232,25,44,.13) 0%, transparent 65%);z-index:2"></div>
+  <div class="absolute bottom-0 inset-x-0 h-32 pointer-events-none" style="background:linear-gradient(to top,#050508,transparent);z-index:3"></div>
+
+  <div class="max-w-7xl mx-auto px-6 lg:px-16 w-full relative" style="z-index:4">
+    <div class="grid lg:grid-cols-2 gap-12 xl:gap-20 items-center">
+
+      <!-- Left: Copy -->
+      <div class="space-y-8">
+        <div class="inline-flex items-center gap-2.5 tag px-4 py-2 rounded-full">
+          <span class="relative flex w-2 h-2">
+            <span class="PR absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-red-400"></span>
+          </span>
+          v3.0 — Now with AI Core Engine
+        </div>
+        <h1 class="D text-[clamp(4rem,10vw,8.5rem)] text-white">
+          <span class="glitch" data-text="IGNITE">IGNITE</span><br/>
+          <span class="GT glitch" data-text="YOUR">YOUR</span><br/>
+          WORKFLOW
+        </h1>
+        <p class="text-gray-400 text-lg leading-relaxed max-w-lg font-light">
+          The blazing-fast platform for teams who refuse to slow down.
+          Automate everything. Ship anything. <span class="text-red-400 font-medium">No limits.</span>
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#pricing" class="BP inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-semibold tracking-wide">
+            <span>Start for Free</span><i class="fa-solid fa-fire"></i>
+          </a>
+          <a href="#features" class="BO inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-medium">
+            <i class="fa-regular fa-circle-play"></i> Watch Demo
+          </a>
+        </div>
+        <div class="flex flex-wrap items-center gap-6 pt-2">
+          <div class="flex items-center gap-3">
+            <!-- Avatar circles (CSS generated) -->
+            <div class="flex -space-x-2.5">
+              <div class="w-9 h-9 rounded-full ring-2 ring-gray-950 flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,#e8192c,#ff6060)">SC</div>
+              <div class="w-9 h-9 rounded-full ring-2 ring-gray-950 flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,#b50e1e,#e84040)">MR</div>
+              <div class="w-9 h-9 rounded-full ring-2 ring-gray-950 flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,#7b0000,#c82020)">PK</div>
+              <div class="w-9 h-9 rounded-full ring-2 ring-gray-950 flex items-center justify-center text-xs font-bold" style="background:linear-gradient(135deg,#4a0000,#901010)">JL</div>
+              <div class="w-9 h-9 rounded-full ring-2 ring-gray-950 flex items-center justify-center text-xs font-bold text-red-300" style="background:rgba(232,25,44,.2)">+8K</div>
+            </div>
+            <div class="text-sm">
+              <div class="text-white font-semibold">12,000+ teams</div>
+              <div class="text-gray-500 text-xs">already onboarded</div>
+            </div>
+          </div>
+          <div class="h-8 w-px bg-white/5"></div>
+          <div>
+            <div class="text-red-400 M text-lg font-bold">★ 4.9</div>
+            <div class="text-gray-500 text-xs M">Product Hunt #1</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Animated Dashboard -->
+      <div class="relative flex justify-center lg:justify-end fa1">
+        <div class="absolute inset-0 rounded-3xl pointer-events-none" style="background:radial-gradient(circle at 50% 50%,rgba(232,25,44,.14),transparent 70%);filter:blur(30px)"></div>
+        <div class="MK rounded-2xl w-full max-w-[500px] overflow-hidden relative z-10">
+          <!-- Title bar -->
+          <div class="flex items-center gap-2 px-5 py-3.5 border-b" style="border-color:rgba(232,25,44,.13);background:rgba(232,25,44,.04)">
+            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+            <span class="w-3 h-3 rounded-full bg-orange-400"></span>
+            <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+            <div class="flex-1 ml-4 h-5 rounded-md flex items-center px-3" style="background:rgba(255,255,255,.04)">
+              <i class="fa-solid fa-lock text-gray-700 text-xs mr-2"></i>
+              <span class="text-gray-600 text-xs M">app.siribhumiteq.io</span>
+            </div>
+            <span class="text-gray-700 text-xs M ml-2">v3.0</span>
+          </div>
+          <div class="p-5 space-y-4">
+            <!-- KPI -->
+            <div class="grid grid-cols-3 gap-3">
+              <div class="rounded-xl p-3 text-center" style="background:rgba(232,25,44,.06);border:1px solid rgba(232,25,44,.15)">
+                <div class="D text-2xl text-red-400">98%</div>
+                <div class="text-gray-500 text-xs mt-0.5 M">Uptime</div>
+              </div>
+              <div class="rounded-xl p-3 text-center" style="background:rgba(255,100,0,.06);border:1px solid rgba(255,100,0,.15)">
+                <div class="D text-2xl text-orange-400">4.2M</div>
+                <div class="text-gray-500 text-xs mt-0.5 M">API/day</div>
+              </div>
+              <div class="rounded-xl p-3 text-center" style="background:rgba(255,200,0,.05);border:1px solid rgba(255,200,0,.12)">
+                <div class="D text-2xl text-yellow-400">12K</div>
+                <div class="text-gray-500 text-xs mt-0.5 M">Teams</div>
+              </div>
+            </div>
+            <!-- Chart -->
+            <div class="rounded-xl p-4" style="background:rgba(255,255,255,.02);border:1px solid var(--bdim)">
+              <div class="flex justify-between items-center mb-3">
+                <span class="text-gray-300 text-xs font-semibold">Revenue Growth</span>
+                <span class="text-emerald-400 text-xs M font-bold">↑ +34.8%</span>
+              </div>
+              <div class="flex items-end gap-1.5 h-20">
+                <div class="flex-1 rounded-t CB" style="height:35%;background:rgba(232,25,44,.25);animation-delay:.0s"></div>
+                <div class="flex-1 rounded-t CB" style="height:50%;background:rgba(232,25,44,.35);animation-delay:.1s"></div>
+                <div class="flex-1 rounded-t CB" style="height:42%;background:rgba(232,25,44,.40);animation-delay:.2s"></div>
+                <div class="flex-1 rounded-t CB" style="height:65%;background:rgba(232,25,44,.50);animation-delay:.3s"></div>
+                <div class="flex-1 rounded-t CB" style="height:58%;background:rgba(232,25,44,.55);animation-delay:.4s"></div>
+                <div class="flex-1 rounded-t CB" style="height:78%;background:rgba(232,25,44,.65);animation-delay:.5s"></div>
+                <div class="flex-1 rounded-t CB" style="height:100%;background:linear-gradient(to top,#b50e1e,#ff2d42);box-shadow:0 -4px 20px rgba(232,25,44,.5);animation-delay:.6s"></div>
+              </div>
+              <div class="flex justify-between text-gray-700 text-xs M mt-2">
+                <span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span>
+              </div>
+            </div>
+            <!-- Tasks -->
+            <div class="rounded-xl p-4 space-y-2.5" style="background:rgba(255,255,255,.02);border:1px solid var(--bdim)">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:rgba(16,185,129,.2);border:1px solid rgba(16,185,129,.3)"><i class="fa-solid fa-check text-emerald-400" style="font-size:9px"></i></div>
+                <span class="text-gray-400 text-xs flex-1">Deploy v3.0 to production</span>
+                <span class="text-xs M text-emerald-500">done</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-md flex items-center justify-center" style="background:rgba(232,25,44,.15);border:1px solid rgba(232,25,44,.25)"><i class="fa-solid fa-bolt text-red-400" style="font-size:9px"></i></div>
+                <span class="text-gray-300 text-xs flex-1">Run AI pipeline optimization</span>
+                <span class="text-xs M text-red-400">active</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 rounded-md" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)"></div>
+                <span class="text-gray-600 text-xs flex-1">Update security certificates</span>
+                <span class="text-xs M text-gray-700">queue</span>
+              </div>
+            </div>
+            <!-- Progress bars -->
+            <div class="rounded-xl p-4 space-y-3" style="background:rgba(255,255,255,.02);border:1px solid var(--bdim)">
+              <div>
+                <div class="flex justify-between text-xs mb-1.5"><span class="text-gray-500 M">CPU Load</span><span class="text-red-400 M">72%</span></div>
+                <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,.06)"><div class="PF rounded-full" style="--w:72%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1.5"><span class="text-gray-500 M">Memory</span><span class="text-orange-400 M">48%</span></div>
+                <div class="h-1.5 rounded-full overflow-hidden" style="background:rgba(255,255,255,.06)"><div class="PF rounded-full" style="--w:48%;background:linear-gradient(90deg,#b50e1e,#ff6000)"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Floating chips -->
+        <div class="absolute -left-8 top-10 glr rounded-xl px-3.5 py-2.5 text-xs font-semibold z-20 fa2">
+          <div class="flex items-center gap-2">
+            <div class="w-2 h-2 rounded-full bg-red-400" style="box-shadow:0 0 8px rgba(232,25,44,.8)"></div>
+            <span class="text-red-300 M">Deployed in 1.4s</span>
+          </div>
+        </div>
+        <div class="absolute -right-6 bottom-24 glr rounded-xl px-3.5 py-2.5 text-xs z-20 fa3">
+          <div class="flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-red-400"></i>
+            <span class="text-gray-300 M">SOC2 Compliant</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     MARQUEE
+══════════════════════════════════════════ -->
+<div style="background:rgba(232,25,44,.04);border-top:1px solid var(--border);border-bottom:1px solid var(--border)" class="py-5">
+  <div class="MQ"><div class="MQT" id="mqt"></div></div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     STATS — Animated counter background
+══════════════════════════════════════════ -->
+<section class="relative py-20 px-6 overflow-hidden" style="background:var(--dark)">
+  <canvas id="stats-canvas" class="canvas-bg" style="z-index:1;opacity:.6"></canvas>
+  <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-4 relative" style="z-index:2">
+    <div class="SB rounded-2xl p-7 text-center rv"><div class="D text-5xl lg:text-6xl GT mb-2">12K+</div><div class="text-gray-500 text-sm M">Teams Worldwide</div></div>
+    <div class="SB rounded-2xl p-7 text-center rv" style="transition-delay:.1s"><div class="D text-5xl lg:text-6xl GT mb-2">4.2M</div><div class="text-gray-500 text-sm M">Daily API Calls</div></div>
+    <div class="SB rounded-2xl p-7 text-center rv" style="transition-delay:.2s"><div class="D text-5xl lg:text-6xl GT mb-2">99.9%</div><div class="text-gray-500 text-sm M">Uptime SLA</div></div>
+    <div class="SB rounded-2xl p-7 text-center rv" style="transition-delay:.3s"><div class="D text-5xl lg:text-6xl GT mb-2">1.4s</div><div class="text-gray-500 text-sm M">Avg Deploy Time</div></div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FEATURES — Constellation background
+══════════════════════════════════════════ -->
+<section id="features" class="relative py-28 px-6 overflow-hidden" style="background:var(--void)">
+  <canvas id="feat-canvas" class="canvas-bg" style="z-index:1;opacity:.5"></canvas>
+  <div class="max-w-7xl mx-auto relative" style="z-index:2">
+    <div class="text-center mb-20 rv">
+      <div class="SL mb-4">// capabilities</div>
+      <h2 class="D text-[clamp(3rem,7vw,6rem)] text-white">BUILT TO <span class="GT">DOMINATE</span></h2>
+      <p class="text-gray-500 mt-5 max-w-xl mx-auto text-lg font-light">Every feature engineered for teams who play to win.</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="FC rounded-2xl p-8 rv"><span class="FN">01</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(232,25,44,.1);border:1px solid rgba(232,25,44,.2)"><i class="fa-solid fa-bolt text-red-400"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">LIGHTNING DEPLOYS</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Push to 30+ global edge nodes in under 2 seconds. Zero-downtime, every time. Our CI/CD pipeline is obsessively optimized.</p>
+      </div>
+      <div class="FC rounded-2xl p-8 rv" style="transition-delay:.08s"><span class="FN">02</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(255,80,0,.1);border:1px solid rgba(255,80,0,.2)"><i class="fa-solid fa-robot" style="color:#ff6030"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">AI CORE ENGINE</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Native LLM integration. Auto-routing, smart task prediction, and AI-generated changelogs. The future is already here.</p>
+      </div>
+      <div class="FC rounded-2xl p-8 rv" style="transition-delay:.16s"><span class="FN">03</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(200,30,50,.1);border:1px solid rgba(200,30,50,.2)"><i class="fa-solid fa-chart-line" style="color:#e85070"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">DEEP ANALYTICS</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Real-time dashboards with sub-second refresh. Anomaly detection, custom alerts, and AI-powered insight summaries.</p>
+      </div>
+      <div class="FC rounded-2xl p-8 rv" style="transition-delay:.08s"><span class="FN">04</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(180,0,30,.1);border:1px solid rgba(180,0,30,.2)"><i class="fa-solid fa-shield-halved" style="color:#ff3050"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">ZERO-TRUST SECURITY</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">SOC2 Type II, GDPR, HIPAA ready. E2E encryption, SSO, MFA, RBAC, and automated threat response from day one.</p>
+      </div>
+      <div class="FC rounded-2xl p-8 rv" style="transition-delay:.16s"><span class="FN">05</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(255,40,0,.1);border:1px solid rgba(255,40,0,.2)"><i class="fa-solid fa-plug" style="color:#ff4020"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">500+ INTEGRATIONS</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">GitHub, Slack, Linear, Figma, Notion, Jira and 495 more. One-click connect with webhooks, REST, and GraphQL APIs.</p>
+      </div>
+      <div class="FC rounded-2xl p-8 rv" style="transition-delay:.24s"><span class="FN">06</span>
+        <div class="w-12 h-12 rounded-xl mb-6 flex items-center justify-center" style="background:rgba(220,10,40,.1);border:1px solid rgba(220,10,40,.2)"><i class="fa-solid fa-users" style="color:#ff2050"></i></div>
+        <h3 class="text-white D text-xl mb-3 tracking-wide">LIVE COLLAB</h3>
+        <p class="text-gray-500 text-sm leading-relaxed">Real-time multiplayer editing with live cursors, threaded comments, version history, and conflict-free merges.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     ABOUT — Flowing waves background
+══════════════════════════════════════════ -->
+<section id="about" class="relative py-28 px-6 overflow-hidden" style="background:var(--dark)">
+  <canvas id="about-canvas" class="canvas-bg" style="z-index:1;opacity:.5"></canvas>
+  <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 xl:gap-24 items-center relative" style="z-index:2">
+
+    <!-- Left: Animated Avatar Grid instead of image -->
+    <div class="rvL">
+      <!-- Glowing panel -->
+      <div class="rounded-2xl overflow-hidden relative" style="border:1px solid rgba(232,25,44,.2);background:linear-gradient(135deg,#120306,#0a0208)">
+        <!-- Canvas inside about panel -->
+        <canvas id="about-inner-canvas" style="width:100%;height:340px;display:block"></canvas>
+        <!-- Overlay content -->
+        <div class="absolute inset-0 flex flex-col items-center justify-center p-8">
+          <div class="D text-7xl GT GX mb-4">340%</div>
+          <div class="text-gray-400 text-sm M mb-8">Average productivity boost</div>
+          <!-- Mini stat grid -->
+          <div class="grid grid-cols-3 gap-3 w-full max-w-sm">
+            <div class="glr rounded-xl p-3 text-center">
+              <div class="D text-2xl text-red-400">$14M</div>
+              <div class="text-gray-600 text-xs M mt-0.5">Raised</div>
+            </div>
+            <div class="glr rounded-xl p-3 text-center">
+              <div class="D text-2xl text-orange-400">2022</div>
+              <div class="text-gray-600 text-xs M mt-0.5">Founded</div>
+            </div>
+            <div class="glr rounded-xl p-3 text-center">
+              <div class="D text-2xl text-yellow-400">80+</div>
+              <div class="text-gray-600 text-xs M mt-0.5">Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Floating badges -->
+      <div class="absolute -bottom-6 -right-6 glr rounded-2xl p-5 shadow-2xl">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background:var(--red);box-shadow:0 0 24px var(--red-glow)">
+            <i class="fa-solid fa-rocket text-white text-lg"></i>
+          </div>
+          <div>
+            <div class="D text-3xl text-white">99.9%</div>
+            <div class="text-gray-500 text-xs M">Uptime SLA</div>
+          </div>
+        </div>
+      </div>
+      <div class="absolute -top-4 -left-4 glr rounded-xl px-4 py-2.5">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-star text-yellow-400 text-sm"></i>
+          <span class="text-white text-sm font-semibold">4.9 / 5.0</span>
+          <span class="text-gray-500 text-xs M ml-1">Product Hunt</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Text -->
+    <div class="space-y-8 rvR">
+      <div class="SL mb-4">// our story</div>
+      <h2 class="D text-[clamp(3rem,6vw,5.5rem)] text-white leading-none">
+        BUILT BY<br/><span class="GT">BUILDERS.</span><br/>FOR BUILDERS.
+      </h2>
+      <p class="text-gray-400 leading-relaxed font-light">
+        We were drowning in 14 different tools. So we burned it all down and built SiribhumiTeq — the platform we always wished existed.
+      </p>
+      <ul class="space-y-3 text-sm">
+        <li class="flex items-start gap-3 text-gray-300 M"><span class="text-red-500 mt-0.5">›</span> Founded 2022 by ex-Stripe &amp; Google engineers</li>
+        <li class="flex items-start gap-3 text-gray-300 M"><span class="text-red-500 mt-0.5">›</span> $14M Series A — Sequoia &amp; a16z</li>
+        <li class="flex items-start gap-3 text-gray-300 M"><span class="text-red-500 mt-0.5">›</span> 99.98% uptime SLA, 24/7 live support</li>
+        <li class="flex items-start gap-3 text-gray-300 M"><span class="text-red-500 mt-0.5">›</span> Open source core on GitHub (12K ★)</li>
+        <li class="flex items-start gap-3 text-gray-300 M"><span class="text-red-500 mt-0.5">›</span> ISO 27001 + SOC2 Type II certified</li>
+      </ul>
+      <a href="#pricing" class="inline-flex items-center gap-3 BP px-8 py-4 rounded-full text-sm font-semibold">
+        <span>Join the Movement</span><i class="fa-solid fa-fire"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     PRICING — DNA helix background
+══════════════════════════════════════════ -->
+<section id="pricing" class="relative py-28 px-6 overflow-hidden" style="background:var(--void)">
+  <canvas id="price-canvas" class="canvas-bg" style="z-index:1;opacity:.55"></canvas>
+  <div class="absolute top-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent,var(--red),transparent);z-index:2"></div>
+
+  <div class="max-w-6xl mx-auto relative" style="z-index:3">
+    <div class="text-center mb-16 rv">
+      <div class="SL mb-4">// pricing</div>
+      <h2 class="D text-[clamp(3rem,7vw,6rem)] text-white">SIMPLE <span class="GT">PRICING</span></h2>
+      <p class="text-gray-500 mt-4 max-w-md mx-auto font-light">No hidden fees. No gotchas. Scale freely.</p>
+      <div class="flex items-center justify-center gap-4 mt-8">
+        <span class="text-sm text-gray-500 M">MONTHLY</span>
+        <button id="bill-btn" class="w-14 h-7 rounded-full relative transition-all" style="background:rgba(232,25,44,.25);border:1px solid var(--red)">
+          <span id="bill-knob" class="absolute top-0.5 left-0.5 w-6 h-6 rounded-full bg-red-500 shadow transition-transform duration-300" style="box-shadow:0 0 12px var(--red-glow)"></span>
+        </button>
+        <span class="text-sm text-gray-500 M">ANNUAL <span class="text-red-400">-20%</span></span>
+      </div>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6 items-stretch">
+      <div class="PC rounded-2xl p-8 flex flex-col rv">
+        <div class="mb-6"><div class="SL mb-2">STARTER</div><p class="text-gray-600 text-sm">For individuals &amp; side projects.</p></div>
+        <div class="mb-8"><span class="D text-6xl text-white" id="p0">$0</span><span class="text-gray-600 M text-sm ml-1">/ mo</span></div>
+        <ul class="space-y-3 flex-1 mb-8 text-sm text-gray-400">
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> 3 projects</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> 5GB storage</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Community support</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Basic analytics</li>
+          <li class="flex items-center gap-3 opacity-30"><i class="fa-solid fa-xmark w-4"></i> Custom domains</li>
+          <li class="flex items-center gap-3 opacity-30"><i class="fa-solid fa-xmark w-4"></i> AI Core</li>
+        </ul>
+        <a href="#" class="block text-center BO py-3.5 rounded-xl text-sm font-semibold tracking-wide">Start Free</a>
+      </div>
+      <div class="PP rounded-2xl p-8 flex flex-col relative rv" style="transition-delay:.1s">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2 text-white text-xs font-bold tracking-widest uppercase px-5 py-1.5 rounded-full M whitespace-nowrap" style="background:var(--red);box-shadow:0 0 30px var(--red-glow)">★ MOST POPULAR</div>
+        <div class="mb-6 mt-2"><div class="SL mb-2">PRO</div><p class="text-gray-500 text-sm">For growing startups &amp; teams.</p></div>
+        <div class="mb-8"><span class="D text-6xl text-white" id="p1">$29</span><span class="text-gray-500 M text-sm ml-1">/ mo</span></div>
+        <ul class="space-y-3 flex-1 mb-8 text-sm text-gray-300">
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> Unlimited projects</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> 100GB storage</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> Priority support</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> Advanced analytics</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> Custom domains</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check text-red-400 w-4"></i> AI Core Engine</li>
+        </ul>
+        <a href="#" class="block text-center BP py-3.5 rounded-xl text-sm font-semibold tracking-wide"><span>Start Pro Trial</span></a>
+      </div>
+      <div class="PC rounded-2xl p-8 flex flex-col rv" style="transition-delay:.2s">
+        <div class="mb-6"><div class="SL mb-2">ENTERPRISE</div><p class="text-gray-600 text-sm">For large-scale organisations.</p></div>
+        <div class="mb-8"><span class="D text-6xl text-white" id="p2">$99</span><span class="text-gray-600 M text-sm ml-1">/ mo</span></div>
+        <ul class="space-y-3 flex-1 mb-8 text-sm text-gray-400">
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Everything in Pro</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Unlimited storage</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Dedicated manager</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> SSO / SAML</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> Custom SLA</li>
+          <li class="flex items-center gap-3"><i class="fa-solid fa-check w-4" style="color:rgba(232,25,44,.7)"></i> On-premise deploy</li>
+        </ul>
+        <a href="#contact" class="block text-center BO py-3.5 rounded-xl text-sm font-semibold tracking-wide">Contact Sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════════════ -->
+<section id="testimonials" class="relative py-28 px-6 overflow-hidden" style="background:var(--dark)">
+  <canvas id="testi-canvas" class="canvas-bg" style="z-index:1;opacity:.4"></canvas>
+  <div class="max-w-6xl mx-auto relative" style="z-index:2">
+    <div class="text-center mb-16 rv">
+      <div class="SL mb-4">// social proof</div>
+      <h2 class="D text-[clamp(3rem,7vw,6rem)] text-white">TEAMS <span class="GT">LOVE US</span></h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="TC rounded-2xl p-8 relative overflow-hidden rv">
+        <div class="BQ">"</div>
+        <div class="flex gap-0.5 mb-5 relative z-10"><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i></div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-7 relative z-10">"SiribhumiTeq replaced our entire stack of 14 tools. Sprint velocity doubled week one. I literally can't imagine going back — it would feel like using a fax machine."</p>
+        <div class="flex items-center gap-3 relative z-10">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background:linear-gradient(135deg,#e8192c,#ff6060)">SC</div>
+          <div><div class="text-white text-sm font-semibold">Sarah Chen</div><div class="text-gray-600 text-xs M">CTO, BuildFast Labs</div></div>
+        </div>
+      </div>
+      <div class="TC rounded-2xl p-8 relative overflow-hidden rv" style="transition-delay:.1s">
+        <div class="BQ">"</div>
+        <div class="flex gap-0.5 mb-5 relative z-10"><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i></div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-7 relative z-10">"The AI automation features save us 20 hours per week. Our 8-person team ships like a 40-person org. SiribhumiTeq isn't a tool — it's an unfair advantage."</p>
+        <div class="flex items-center gap-3 relative z-10">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background:linear-gradient(135deg,#b50e1e,#e84040)">MR</div>
+          <div><div class="text-white text-sm font-semibold">Marcus Rodriguez</div><div class="text-gray-600 text-xs M">Founder, Synthr.io</div></div>
+        </div>
+      </div>
+      <div class="TC rounded-2xl p-8 relative overflow-hidden rv" style="transition-delay:.2s">
+        <div class="BQ">"</div>
+        <div class="flex gap-0.5 mb-5 relative z-10"><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star text-red-500 text-sm"></i><i class="fa-solid fa-star-half-stroke text-red-500 text-sm"></i></div>
+        <p class="text-gray-400 text-sm leading-relaxed mb-7 relative z-10">"We onboarded 50 engineers in a single afternoon. SSO setup took 10 minutes. Support responded in 3 minutes on a Sunday. Genuinely world-class."</p>
+        <div class="flex items-center gap-3 relative z-10">
+          <div class="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background:linear-gradient(135deg,#7b0000,#c82020)">PK</div>
+          <div><div class="text-white text-sm font-semibold">Priya Kapoor</div><div class="text-gray-600 text-xs M">VP Eng, Cloudmark</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     CTA — Vortex background
+══════════════════════════════════════════ -->
+<section id="contact" class="relative py-32 px-6 overflow-hidden" style="background:var(--void)">
+  <canvas id="cta-canvas" class="canvas-bg" style="z-index:1"></canvas>
+  <div class="absolute top-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(232,25,44,.4),transparent);z-index:2"></div>
+  <div class="absolute bottom-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(232,25,44,.2),transparent);z-index:2"></div>
+
+  <div class="max-w-3xl mx-auto text-center relative rv" style="z-index:3">
+    <div class="SL mb-6">// launch sequence initiated</div>
+    <h2 class="D text-[clamp(3.5rem,9vw,8rem)] text-white leading-none mb-8">
+      READY TO<br/><span class="GT GX">IGNITE?</span>
+    </h2>
+    <p class="text-gray-500 text-lg mb-12 max-w-lg mx-auto font-light">Join 12,000+ teams who already chose to move faster. Start free — no credit card required.</p>
+    <div class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <input type="email" placeholder="you@company.com" class="RI flex-1 text-white placeholder-gray-600 text-sm px-6 py-4 rounded-full M transition-all" style="background:rgba(255,255,255,.04);border:1px solid rgba(232,25,44,.2)"/>
+      <button class="BP whitespace-nowrap px-8 py-4 rounded-full text-sm font-semibold tracking-wide inline-flex items-center justify-center gap-2">
+        <span>Launch Free</span><i class="fa-solid fa-fire"></i>
+      </button>
+    </div>
+    <p class="text-gray-700 text-xs M mt-6">No credit card · 14-day Pro trial · Cancel anytime</p>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer style="background:#020204;border-top:1px solid rgba(232,25,44,.1)" class="pt-16 pb-8 px-6">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10 pb-14 border-b" style="border-color:rgba(232,25,44,.08)">
+      <div class="col-span-2 md:col-span-1">
+        <a href="#top" class="flex items-center gap-3 mb-5">
+          <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="border:1px solid rgba(232,25,44,.4);background:rgba(232,25,44,.08)"><i class="fa-solid fa-fire text-red-500 text-xs"></i></div>
+          <span class="D text-2xl text-white tracking-widest">SIRIBHUMI<span style="color:var(--red)">TEQ</span></span>
+        </a>
+        <p class="text-gray-600 text-sm leading-relaxed mb-6 font-light">The blazing-fast workflow platform for teams who refuse to slow down.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-600 hover:text-white transition-colors" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)"><i class="fa-brands fa-x-twitter text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-600 hover:text-white transition-colors" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)"><i class="fa-brands fa-github text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-600 hover:text-white transition-colors" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)"><i class="fa-brands fa-linkedin-in text-sm"></i></a>
+          <a href="#" class="w-9 h-9 rounded-xl flex items-center justify-center text-gray-600 hover:text-white transition-colors" style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)"><i class="fa-brands fa-discord text-sm"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4 class="SL mb-5">PRODUCT</h4>
+        <ul class="space-y-3 text-sm text-gray-600">
+          <li><a href="#features" class="hover:text-gray-300 transition-colors">Features</a></li>
+          <li><a href="#pricing"  class="hover:text-gray-300 transition-colors">Pricing</a></li>
+          <li><a href="#"         class="hover:text-gray-300 transition-colors">Changelog</a></li>
+          <li><a href="#"         class="hover:text-gray-300 transition-colors">Roadmap</a></li>
+          <li><a href="#"         class="hover:text-gray-300 transition-colors">Status</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="SL mb-5">RESOURCES</h4>
+        <ul class="space-y-3 text-sm text-gray-600">
+          <li><a href="#" class="hover:text-gray-300 transition-colors">Documentation</a></li>
+          <li><a href="#" class="hover:text-gray-300 transition-colors">API Reference</a></li>
+          <li><a href="#" class="hover:text-gray-300 transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-gray-300 transition-colors">Community</a></li>
+          <li><a href="#" class="hover:text-gray-300 transition-colors">Open Source</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="SL mb-5">COMPANY</h4>
+        <ul class="space-y-3 text-sm text-gray-600">
+          <li><a href="#about"   class="hover:text-gray-300 transition-colors">About</a></li>
+          <li><a href="#"        class="hover:text-gray-300 transition-colors">Careers <span class="ml-1 tag px-1.5 py-0.5 rounded-full text-xs">Hiring</span></a></li>
+          <li><a href="#contact" class="hover:text-gray-300 transition-colors">Contact</a></li>
+          <li><a href="#"        class="hover:text-gray-300 transition-colors">Privacy</a></li>
+          <li><a href="#"        class="hover:text-gray-300 transition-colors">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-gray-700 text-xs M">
+      <p>© 2025 SiribhumiTeq INC. ALL RIGHTS RESERVED.</p>
+      <p class="flex items-center gap-1.5">CRAFTED WITH <i class="fa-solid fa-fire text-red-800 text-xs"></i> FOR TEAMS WHO SHIP</p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT — All canvas animations
+══════════════════════════════════════════ -->
+<script>
+/* ─────────────────────────────────────────────
+   CURSOR
+───────────────────────────────────────────── */
+const cur=document.getElementById('cur'), curR=document.getElementById('cur-r');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function A(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(A);})();
+document.querySelectorAll('a,button,input').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='translate(-50%,-50%) scale(2)';cur.style.opacity='.4';});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.opacity='1';});
+});
+
+/* ─────────────────────────────────────────────
+   CANVAS HELPERS
+───────────────────────────────────────────── */
+function initCanvas(id, setupFn) {
+  const canvas = document.getElementById(id);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  function resize() {
+    canvas.width  = canvas.offsetWidth;
+    canvas.height = canvas.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  setupFn(canvas, ctx);
+}
+
+/* ─────────────────────────────────────────────
+   HERO CANVAS — Particle field + mouse repel
+───────────────────────────────────────────── */
+initCanvas('hero-canvas', (canvas, ctx) => {
+  const COUNT = 120;
+  let W = canvas.width, H = canvas.height;
+  let mouseX = W/2, mouseY = H/2;
+
+  canvas.addEventListener('mousemove', e => {
+    const r = canvas.getBoundingClientRect();
+    mouseX = e.clientX - r.left;
+    mouseY = e.clientY - r.top;
+  });
+
+  // Particles
+  const pts = Array.from({length: COUNT}, () => ({
+    x: Math.random() * 1920, y: Math.random() * 1080,
+    vx: (Math.random()-.5)*.4, vy: (Math.random()-.5)*.4,
+    r: Math.random()*1.5+.5,
+    a: Math.random()
+  }));
+
+  // Grid lines for flowing effect
+  const gridLines = Array.from({length: 16}, (_, i) => ({
+    offset: (i / 16) * 1080,
+    speed: (Math.random()-.5)*.3,
+    alpha: Math.random()*.12+.03
+  }));
+
+  let t = 0;
+  function draw() {
+    W = canvas.width; H = canvas.height;
+    ctx.clearRect(0,0,W,H);
+
+    // Flowing horizontal grid
+    ctx.save();
+    gridLines.forEach(line => {
+      line.offset += line.speed;
+      if (line.offset > H) line.offset -= H;
+      if (line.offset < 0) line.offset += H;
+      ctx.beginPath();
+      ctx.moveTo(0, line.offset);
+      ctx.lineTo(W, line.offset);
+      ctx.strokeStyle = `rgba(232,25,44,${line.alpha})`;
+      ctx.lineWidth = .5;
+      ctx.stroke();
+    });
+    // Vertical lines
+    for (let i = 0; i < 20; i++) {
+      const x = (i / 20) * W;
+      const wave = Math.sin(t * .5 + i * .4) * 8;
+      ctx.beginPath();
+      ctx.moveTo(x + wave, 0);
+      ctx.lineTo(x + wave, H);
+      ctx.strokeStyle = `rgba(232,25,44,0.035)`;
+      ctx.lineWidth = .5;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Particles
+    pts.forEach(p => {
+      // Mouse repel
+      const dx = p.x - mouseX, dy = p.y - mouseY;
+      const dist = Math.sqrt(dx*dx+dy*dy);
+      if (dist < 120) {
+        const force = (120 - dist) / 120;
+        p.vx += (dx/dist) * force * .6;
+        p.vy += (dy/dist) * force * .6;
+      }
+      p.vx *= .98; p.vy *= .98;
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+
+      // Draw glow dot
+      const grad = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);
+      grad.addColorStop(0, `rgba(232,25,44,${p.a*.9})`);
+      grad.addColorStop(1, 'rgba(232,25,44,0)');
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r*4, 0, Math.PI*2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(255,80,80,${p.a})`;
+      ctx.fill();
+    });
+
+    // Connect nearby particles
+    for (let i=0;i<pts.length;i++) {
+      for (let j=i+1;j<pts.length;j++) {
+        const dx=pts[i].x-pts[j].x, dy=pts[i].y-pts[j].y;
+        const d=Math.sqrt(dx*dx+dy*dy);
+        if(d<100) {
+          ctx.beginPath();
+          ctx.moveTo(pts[i].x, pts[i].y);
+          ctx.lineTo(pts[j].x, pts[j].y);
+          ctx.strokeStyle=`rgba(232,25,44,${(1-d/100)*.15})`;
+          ctx.lineWidth=.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    t += .016;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   STATS CANVAS — Pulse rings
+───────────────────────────────────────────── */
+initCanvas('stats-canvas', (canvas, ctx) => {
+  const rings = Array.from({length: 6}, (_, i) => ({
+    x: Math.random() * 1600, y: Math.random() * 300,
+    r: 0, maxR: 80 + Math.random()*80,
+    speed: .4 + Math.random()*.4,
+    delay: i * 40
+  }));
+  let t = 0;
+  function draw() {
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    rings.forEach(ring => {
+      if (t > ring.delay) {
+        ring.r += ring.speed;
+        if (ring.r > ring.maxR) { ring.r = 0; ring.x = Math.random()*W; ring.y = Math.random()*H; ring.delay = t + Math.random()*60; }
+        const alpha = (1 - ring.r/ring.maxR) * .25;
+        ctx.beginPath();
+        ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI*2);
+        ctx.strokeStyle = `rgba(232,25,44,${alpha})`;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    });
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   FEATURES CANVAS — Constellation / shooting stars
+───────────────────────────────────────────── */
+initCanvas('feat-canvas', (canvas, ctx) => {
+  const stars = Array.from({length: 80}, () => ({
+    x: Math.random()*1920, y: Math.random()*1200,
+    r: Math.random()*.8+.2,
+    twinkle: Math.random()*Math.PI*2,
+    speed: Math.random()*.03+.01
+  }));
+  const meteors = [];
+  let t = 0;
+  function spawnMeteor() {
+    meteors.push({
+      x: Math.random()*1920+200, y: -20,
+      vx: -(2+Math.random()*3), vy: 1+Math.random()*2,
+      len: 60+Math.random()*80,
+      life: 1
+    });
+  }
+  function draw() {
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    // Stars
+    stars.forEach(s => {
+      s.twinkle += s.speed;
+      const a = (.3 + Math.sin(s.twinkle)*.25);
+      ctx.beginPath();
+      ctx.arc(s.x%W, s.y%H, s.r, 0, Math.PI*2);
+      ctx.fillStyle=`rgba(255,120,120,${a})`;
+      ctx.fill();
+    });
+    // Meteors
+    if (t % 90 === 0) spawnMeteor();
+    for (let i = meteors.length-1; i >= 0; i--) {
+      const m = meteors[i];
+      m.x += m.vx; m.y += m.vy; m.life -= .015;
+      if (m.life <= 0 || m.y > H) { meteors.splice(i,1); continue; }
+      const grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx/Math.abs(m.vx)*m.len, m.y - m.vy/Math.abs(m.vy)*m.len);
+      grad.addColorStop(0, `rgba(255,80,80,${m.life*.8})`);
+      grad.addColorStop(1, 'rgba(232,25,44,0)');
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx/Math.abs(m.vx)*m.len, m.y - m.vy/Math.abs(m.vy)*m.len);
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   ABOUT INNER CANVAS — DNA double helix
+───────────────────────────────────────────── */
+initCanvas('about-inner-canvas', (canvas, ctx) => {
+  canvas.width  = canvas.offsetWidth  || 500;
+  canvas.height = canvas.offsetHeight || 340;
+  let t = 0;
+  function draw() {
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    const amp = H * .28, cx = W/2;
+    const segments = 60;
+    // Strand 1 & 2
+    for (let i = 0; i <= segments; i++) {
+      const x = (i/segments)*W;
+      const angle = (i/segments)*Math.PI*4 - t;
+      const y1 = H/2 + Math.sin(angle)*amp;
+      const y2 = H/2 + Math.sin(angle + Math.PI)*amp;
+      // Rungs
+      const a = .08 + .06*Math.abs(Math.sin(angle));
+      ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2);
+      ctx.strokeStyle=`rgba(232,25,44,${a})`; ctx.lineWidth=1; ctx.stroke();
+    }
+    // Draw strands as curves
+    ctx.beginPath();
+    for (let i=0;i<=segments;i++) {
+      const x=(i/segments)*W;
+      const y=H/2+Math.sin((i/segments)*Math.PI*4-t)*amp;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(232,25,44,.5)'; ctx.lineWidth=2; ctx.stroke();
+    ctx.beginPath();
+    for (let i=0;i<=segments;i++) {
+      const x=(i/segments)*W;
+      const y=H/2+Math.sin((i/segments)*Math.PI*4-t+Math.PI)*amp;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.strokeStyle='rgba(180,10,30,.4)'; ctx.lineWidth=2; ctx.stroke();
+    // Dots on strand 1
+    for (let i=0;i<=segments;i+=3) {
+      const x=(i/segments)*W;
+      const y=H/2+Math.sin((i/segments)*Math.PI*4-t)*amp;
+      ctx.beginPath(); ctx.arc(x,y,2.5,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,80,80,.8)'; ctx.fill();
+    }
+    t+=.012;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   ABOUT SECTION CANVAS — Wave field
+───────────────────────────────────────────── */
+initCanvas('about-canvas', (canvas, ctx) => {
+  let t = 0;
+  function draw() {
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    for (let w=0; w<5; w++) {
+      ctx.beginPath();
+      for (let x=0;x<=W;x+=4) {
+        const y = H/2 + Math.sin(x*.008 + t + w*.8)*30*Math.sin(t*.3+w) + w*40 - 80;
+        x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=`rgba(232,25,44,${.04+w*.012})`;
+      ctx.lineWidth=1; ctx.stroke();
+    }
+    t+=.008;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   PRICING CANVAS — Floating hexagons
+───────────────────────────────────────────── */
+initCanvas('price-canvas', (canvas, ctx) => {
+  function hex(cx,cy,r,a) {
+    ctx.beginPath();
+    for(let i=0;i<6;i++){
+      const ang=Math.PI/3*i-Math.PI/6;
+      const x=cx+r*Math.cos(ang), y=cy+r*Math.sin(ang);
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle=`rgba(232,25,44,${a})`;
+    ctx.lineWidth=1; ctx.stroke();
+  }
+  const hexes = Array.from({length:18},()=>({
+    x:Math.random()*1920, y:Math.random()*900,
+    r:20+Math.random()*50,
+    vy:(Math.random()-.5)*.3,
+    phase:Math.random()*Math.PI*2
+  }));
+  let t=0;
+  function draw(){
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    hexes.forEach(h=>{
+      h.y+=h.vy; h.phase+=.005;
+      if(h.y>H+100) h.y=-100;
+      if(h.y<-100) h.y=H+100;
+      hex(h.x, h.y, h.r, .05+.04*Math.sin(h.phase));
+      hex(h.x, h.y, h.r*.6, .04+.03*Math.sin(h.phase+1));
+    });
+    t++;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   TESTIMONIALS CANVAS — Noise / smoke
+───────────────────────────────────────────── */
+initCanvas('testi-canvas', (canvas, ctx) => {
+  let t=0;
+  function draw(){
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    for(let i=0;i<4;i++){
+      const x=W*.15+Math.sin(t*.4+i*1.5)*W*.35+i*W*.2;
+      const y=H/2+Math.cos(t*.3+i*2)*H*.3;
+      const r=80+50*Math.sin(t*.2+i);
+      const g=ctx.createRadialGradient(x,y,0,x,y,r);
+      g.addColorStop(0,`rgba(232,25,44,${.04+.02*Math.sin(t+i)})`);
+      g.addColorStop(1,'rgba(232,25,44,0)');
+      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+      ctx.fillStyle=g; ctx.fill();
+    }
+    t+=.006;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   CTA CANVAS — Vortex / spiral
+───────────────────────────────────────────── */
+initCanvas('cta-canvas', (canvas, ctx) => {
+  let t=0;
+  function draw(){
+    const W=canvas.width, H=canvas.height;
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2, cy=H/2;
+    // Spiral arms
+    for(let arm=0;arm<3;arm++){
+      ctx.beginPath();
+      for(let i=0;i<300;i++){
+        const angle=(i/300)*Math.PI*8 + t + arm*Math.PI*2/3;
+        const r=(i/300)*Math.min(W,H)*.45;
+        const x=cx+Math.cos(angle)*r;
+        const y=cy+Math.sin(angle)*r;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=`rgba(232,25,44,${.04+arm*.015})`;
+      ctx.lineWidth=1; ctx.stroke();
+    }
+    // Glow center
+    const g=ctx.createRadialGradient(cx,cy,0,cx,cy,120);
+    g.addColorStop(0,'rgba(232,25,44,.12)');
+    g.addColorStop(1,'rgba(232,25,44,0)');
+    ctx.beginPath(); ctx.arc(cx,cy,120,0,Math.PI*2);
+    ctx.fillStyle=g; ctx.fill();
+
+    // Orbiting dots
+    for(let i=0;i<8;i++){
+      const angle=t*1.5+i*Math.PI/4;
+      const r=60+30*Math.sin(t+i);
+      const x=cx+Math.cos(angle)*r, y=cy+Math.sin(angle)*r;
+      const dg=ctx.createRadialGradient(x,y,0,x,y,6);
+      dg.addColorStop(0,'rgba(255,80,80,.7)');
+      dg.addColorStop(1,'rgba(232,25,44,0)');
+      ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2);
+      ctx.fillStyle=dg; ctx.fill();
+    }
+    t+=.008;
+    requestAnimationFrame(draw);
+  }
+  draw();
+});
+
+/* ─────────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────────── */
+const logos=['STRIPE','VERCEL','LINEAR','NOTION','FIGMA','GITHUB','SHOPIFY','DISCORD','NETLIFY','SUPABASE'];
+const mqt=document.getElementById('mqt');
+if(mqt){
+  const html=logos.map(l=>`<span style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.15em;color:#2a2a3a;padding:0 2.5rem;white-space:nowrap">${l}</span><span style="color:rgba(232,25,44,.25);padding:0 .5rem">✦</span>`).join('');
+  mqt.innerHTML=html+html;
+}
+
+/* ─────────────────────────────────────────────
+   NAVBAR
+───────────────────────────────────────────── */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('on',scrollY>60),{passive:true});
+
+/* ─────────────────────────────────────────────
+   MOBILE MENU
+───────────────────────────────────────────── */
+const menuBtn=document.getElementById('menu-btn'),mob=document.getElementById('mob'),ham=document.getElementById('ham');
+let open=false;
+menuBtn.addEventListener('click',()=>{open=!open;mob.classList.toggle('open',open);ham.className=open?'fa-solid fa-xmark text-xl':'fa-solid fa-bars text-xl';});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{open=false;mob.classList.remove('open');ham.className='fa-solid fa-bars text-xl';}));
+
+/* ─────────────────────────────────────────────
+   PRICING TOGGLE
+───────────────────────────────────────────── */
+const billBtn=document.getElementById('bill-btn'),billKnob=document.getElementById('bill-knob');
+let annual=false;
+billBtn.addEventListener('click',()=>{
+  annual=!annual;
+  billKnob.style.transform=annual?'translateX(28px)':'translateX(0)';
+  document.getElementById('p0').textContent='$0';
+  document.getElementById('p1').textContent=annual?'$23':'$29';
+  document.getElementById('p2').textContent=annual?'$79':'$99';
+});
+
+/* ─────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────── */
+const rvEls=document.querySelectorAll('.rv,.rvL,.rvR');
+const rvObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.1});
+rvEls.forEach(el=>rvObs.observe(el));
+
+/* Progress bars */
+const pfs=document.querySelectorAll('.PF');
+const pfObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('go');});},{threshold:.5});
+pfs.forEach(b=>pfObs.observe(b));
+
+/* Feature card mouse glow */
+document.querySelectorAll('.FC').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');
+    card.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%');
+  });
+});
+
+/* Smooth scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}
+  });
+});
+</script>
+</body>
+</html>
